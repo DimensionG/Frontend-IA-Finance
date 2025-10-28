@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 // URL base dinámica para desarrollo y producción
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 // Crear instancia de axios
 const api = axios.create({

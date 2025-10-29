@@ -1,12 +1,14 @@
 import axios from 'axios';
 
-// VERIFICA que sea así (sin /api al final)
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
-console.log('🔗 API URL configurada:', API_BASE_URL); // Para debug
+const API_BASE_URL = import.meta.env.VITE_API_URL ? 
+  `${import.meta.env.VITE_API_URL}/api` : 
+  'http://localhost:5000/api';
+
+console.log('🔗 API URL:', API_BASE_URL); // Para debug
 
 const api = axios.create({
-  baseURL: API_BASE_URL,
+  baseURL: API_BASE_URL,  // Ahora incluye /api
   headers: {
     'Content-Type': 'application/json',
   },
